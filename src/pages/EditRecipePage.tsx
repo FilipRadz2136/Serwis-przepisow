@@ -10,7 +10,16 @@ const EditRecipePage = () => {
   );
 
   if (!recipe) {
-    return <div style={{ padding: '20px' }}>Przepis nie został znaleziony</div>;
+    return (
+      <div style={{ 
+        padding: '40px', 
+        textAlign: 'center', 
+        color: '#7f8c8d',
+        fontSize: '18px'
+      }}>
+        Przepis nie został znaleziony
+      </div>
+    );
   }
 
   return <RecipeForm recipe={recipe} isEdit={true} />;

@@ -11,7 +11,8 @@ const initialState: AuthState = {
       email: 'test@example.com',
       password: 'password123',
       allergens: ['Orzechy', 'Laktoza'],
-      favorites: [1]
+      favorites: [1],
+      ratedRecipes: {}
     }
   ]
 };
@@ -36,7 +37,8 @@ const authSlice = createSlice({
         id: state.users.length + 1,
         ...action.payload,
         allergens: action.payload.allergens || [],
-        favorites: []
+        favorites: [],
+        ratedRecipes: {}
       };
       state.users.push(newUser);
       const { password: _, ...userWithoutPassword } = newUser;
@@ -73,9 +75,26 @@ const authSlice = createSlice({
           state.users[userIndex].favorites = state.currentUser.favorites;
         }
       }
+    },
+    setRecipeRating: (state, action: PayloadAction<{ recipeId: number; rating: number }>) => {
+      if (state.currentUser) {
+        const { recipeId, rating } = action.payload;
+        if (!state.currentUser.ratedRecipes) {
+          state.currentUser.ratedRecipes = {};
+        }
+        state.currentUser.ratedRecipes[recipeId] = rating;
+        
+        const userIndex = state.users.findIndex(u => u.id === state.currentUser!.id);
+        if (userIndex !== -1) {
+          if (!state.users[userIndex].ratedRecipes) {
+            state.users[userIndex].ratedRecipes = {};
+          }
+          state.users[userIndex].ratedRecipes![recipeId] = rating;
+        }
+      }
     }
   }
 });
 
-export const { login, register, logout, updateUserAllergens, toggleFavorite } = authSlice.actions;
+export const { login, register, logout, updateUserAllergens, toggleFavorite, setRecipeRating } = authSlice.actions;
 export default authSlice.reducer;

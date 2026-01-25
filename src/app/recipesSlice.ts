@@ -45,13 +45,20 @@ const recipesSlice = createSlice({
     deleteRecipe: (state, action: PayloadAction<number>) => {
       state.recipes = state.recipes.filter(r => r.id !== action.payload);
     },
-    rateRecipe: (state, action: PayloadAction<{ recipeId: number; rating: number }>) => {
-      const { recipeId, rating } = action.payload;
+    rateRecipe: (state, action: PayloadAction<{ recipeId: number; rating: number; userId: number; previousRating?: number }>) => {
+      const { recipeId, rating, userId, previousRating } = action.payload;
       const recipe = state.recipes.find(r => r.id === recipeId);
       if (recipe) {
-        recipe.ratingsSum = (recipe.ratingsSum || 0) + rating;
-        recipe.ratingsCount = (recipe.ratingsCount || 0) + 1;
-        recipe.rating = recipe.ratingsSum / recipe.ratingsCount;
+        if (previousRating !== undefined) {
+          // Użytkownik już ocenił - aktualizujemy ocenę
+          recipe.ratingsSum = (recipe.ratingsSum || 0) - previousRating + rating;
+          recipe.rating = recipe.ratingsSum / recipe.ratingsCount;
+        } else {
+          // Nowa ocena
+          recipe.ratingsSum = (recipe.ratingsSum || 0) + rating;
+          recipe.ratingsCount = (recipe.ratingsCount || 0) + 1;
+          recipe.rating = recipe.ratingsSum / recipe.ratingsCount;
+        }
       }
     },
     setFilters: (state, action: PayloadAction<Partial<RecipesFilters>>) => {

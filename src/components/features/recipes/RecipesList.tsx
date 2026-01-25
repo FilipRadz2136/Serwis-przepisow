@@ -72,21 +72,25 @@ const RecipeList = () => {
   }, [recipes, filters, sortBy, sortOrder]);
 
   return (
-    <div>
-      <RecipeFilters />
-      <div style={{ marginTop: '20px' }}>
+    <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
+      <div style={{ width: "100%" }}>
+        <RecipeFilters />
+      </div>
+      <div style={{ marginTop: '20px', width: "100%" }}>
         {filteredAndSortedRecipes.length === 0 ? (
-          <p style={{ textAlign: 'center', color: '#666', padding: '40px' }}>
+          <p style={{ textAlign: 'center', color: '#7f8c8d', padding: '40px', fontSize: '18px' }}>
             Nie znaleziono przepisów spełniających wybrane kryteria.
           </p>
         ) : (
           <>
-            <p style={{ marginBottom: '15px', color: '#666' }}>
+            <p style={{ marginBottom: '15px', color: '#34495e', textAlign: 'center', fontSize: '16px', fontWeight: '500' }}>
               Znaleziono: {filteredAndSortedRecipes.length} przepisów
             </p>
-            {filteredAndSortedRecipes.map(recipe => (
-              <RecipeCard key={recipe.id} recipe={recipe} />
-            ))}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "15px" }}>
+              {filteredAndSortedRecipes.map(recipe => (
+                <RecipeCard key={recipe.id} recipe={recipe} />
+              ))}
+            </div>
           </>
         )}
       </div>

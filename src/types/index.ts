@@ -6,6 +6,7 @@ export interface User {
   password?: string;
   allergens: string[];
   favorites: number[];
+  ratedRecipes?: { [recipeId: number]: number }; // recipeId -> rating (1-5)
 }
 
 // Ingredient types
